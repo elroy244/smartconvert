@@ -81,3 +81,6 @@ if (
 
     convertButton.addEventListener("click", convertCurrency);
 }
+<script src="script.js"></script>
+</body>
+</html>
