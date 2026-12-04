@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate percentages quickly and easily with SmartConvert's free percentage calculator.">
+    <title>Percentage Calculator | SmartConvert</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">SmartConvert</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Percentage Calculator</h1>
+    <p>Calculate percentages, increases and decreases in seconds.</p>
+</section>
+
+<main class="container">
+    <div class="converter">
+        <h2>What is X% of Y?</h2>
+
+        <label for="percentage">Percentage (%)</label>
+        <input type="number" id="percentage" placeholder="Enter percentage" step="any">
+
+        <label for="number">Number</label>
+        <input type="number" id="number" placeholder="Enter number" step="any">
+
+        <button id="calculateButton">Calculate</button>
+
+        <div id="result" aria-live="polite"></div>
+    </div>
+
+    <div class="converter">
+        <h2>Percentage Increase or Decrease</h2>
+
+        <label for="oldValue">Original Value</label>
+        <input type="number" id="oldValue" placeholder="Enter original value" step="any">
+
+        <label for="newValue">New Value</label>
+        <input type="number" id="newValue" placeholder="Enter new value" step="any">
+
+        <button id="changeButton">Calculate Change</button>
+
+        <div id="changeResult" aria-live="polite"></div>
+    </div>
+
+    <section class="content-section">
+        <h2>How to Calculate a Percentage</h2>
+        <p>A percentage represents a number as a fraction of 100.</p>
+        <p>For example, 20% of 500 is calculated by multiplying 500 by 20 and dividing by 100. The answer is 100.</p>
+        <p>You can also use this calculator to find the percentage increase or decrease between two values.</p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 SmartConvert. All rights reserved.</p>
+    <p>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+    </p>
+</footer>
+
+<script>
+function formatNumber(value) {
+    return value.toLocaleString(undefined, {
+        maximumFractionDigits: 4
+    });
+}
+
+document.getElementById("calculateButton").addEventListener("click", function() {
+    const percentage = Number(document.getElementById("percentage").value);
+    const number = Number(document.getElementById("number").value);
+    const result = document.getElementById("result");
+
+    if (
+        document.getElementById("percentage").value === "" ||
+        document.getElementById("number").value === "" ||
+        !Number.isFinite(percentage) ||
+        !Number.isFinite(number)
+    ) {
+        result.textContent = "Please enter valid numbers.";
+        return;
+    }
+
+    const answer = percentage / 100 * number;
+
+    result.textContent = `${percentage}% of ${formatNumber(number)} = ${formatNumber(answer)}`;
+});
+
+document.getElementById("changeButton").addEventListener("click", function() {
+    const oldValue = Number(document.getElementById("oldValue").value);
+    const newValue = Number(document.getElementById("newValue").value);
+    const result = document.getElementById("changeResult");
+
+    if (
+        document.getElementById("oldValue").value === "" ||
+        document.getElementById("newValue").value === "" ||
+        !Number.isFinite(oldValue) ||
+        !Number.isFinite(newValue) ||
+        oldValue === 0
+    ) {
+        result.textContent = "Enter valid values. The original value cannot be zero.";
+        return;
+    }
+
+    const change = ((newValue - oldValue) / Math.abs(oldValue)) * 100;
+    const direction = change > 0 ? "increase" : change < 0 ? "decrease" : "no change";
+
+    result.textContent = `${Math.abs(change).toFixed(2)}% ${direction}`;
+});
+</script>
+
+</body>
+</html>
