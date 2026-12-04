@@ -3,80 +3,408 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Calculate your monthly loan payments, total interest and total repayment with SmartConvert's free loan calculator.">
+
+    <meta name="description" content="Calculate estimated monthly loan payments, total interest and total repayment with SmartConvert's free online loan calculator.">
+    <meta name="keywords" content="loan calculator, monthly loan payment calculator, loan interest calculator, repayment calculator">
+    <meta name="author" content="SmartConvert">
+    <meta name="robots" content="index, follow">
+
     <title>Loan Calculator | SmartConvert</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .loan-calculator {
+            max-width: 650px;
+            margin: 0 auto 40px;
+            padding: 28px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+        }
+
+        .loan-calculator label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: 600;
+            color: #142d5c;
+        }
+
+        .loan-calculator input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #334155;
+            background: #ffffff;
+        }
+
+        .loan-calculator input:focus {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+            border-color: #2563eb;
+        }
+
+        .loan-calculator button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .loan-calculator button:hover {
+            background: #1d4ed8;
+        }
+
+        .loan-results {
+            display: none;
+            margin-top: 24px;
+            padding: 20px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+        }
+
+        .loan-results h2 {
+            margin-top: 0;
+            color: #142d5c;
+            font-size: 21px;
+        }
+
+        .loan-results p {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            margin: 0;
+            border-bottom: 1px solid #dbeafe;
+            color: #334155;
+        }
+
+        .loan-results p:last-child {
+            border-bottom: none;
+        }
+
+        .loan-results strong {
+            text-align: right;
+            color: #142d5c;
+        }
+
+        .loan-note {
+            margin-top: 15px;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .loan-error {
+            margin-top: 15px;
+            color: #b91c1c;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .loan-calculator {
+                padding: 20px;
+            }
+
+            .loan-results p {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .loan-results strong {
+                text-align: left;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<header>
-    <div class="logo">SmartConvert</div>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="index.html#tools">Tools</a>
-    </nav>
+<header class="header">
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+            Smart<span>Convert.</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#currency">Currency</a>
+            <a href="index.html#calculators">Calculators</a>
+            <a href="index.html#guides">Guides</a>
+        </nav>
+
+    </div>
 </header>
 
-<section class="hero">
-    <h1>Loan Calculator</h1>
-    <p>Estimate your monthly loan payment, total interest and total repayment.</p>
-</section>
+<main>
 
-<main class="container">
-    <div class="converter">
-        <label for="loanAmount">Loan Amount</label>
-        <input type="number" id="loanAmount" placeholder="Enter loan amount" min="0">
+    <section class="hero">
+        <div class="container">
 
-        <label for="interestRate">Annual Interest Rate (%)</label>
-        <input type="number" id="interestRate" placeholder="e.g. 12" min="0" step="any">
+            <span class="badge">FREE FINANCIAL CALCULATOR</span>
 
-        <label for="loanYears">Loan Period (Years)</label>
-        <input type="number" id="loanYears" placeholder="e.g. 5" min="1">
+            <h1>Loan <span>Calculator</span></h1>
 
-        <button id="calculateButton">Calculate Loan</button>
+            <p>
+                Estimate your monthly loan payment, total interest
+                and total repayment.
+            </p>
 
-        <div id="result" aria-live="polite"></div>
-        <div id="rateInfo"></div>
-    </div>
-
-    <section class="content-section">
-        <h2>How to use the Loan Calculator</h2>
-        <p>Enter the amount you plan to borrow, the annual interest rate and the repayment period in years.</p>
-        <p>SmartConvert will estimate your monthly payment, total repayment and total interest.</p>
-        <p>This calculator assumes a fixed interest rate and equal monthly repayments. Actual loan payments may differ depending on bank fees, insurance and loan terms.</p>
+        </div>
     </section>
+
+    <section class="tools-section">
+        <div class="container">
+
+            <div class="loan-calculator">
+
+                <h2>Calculate Your Loan</h2>
+
+                <p>
+                    Enter your loan details below to estimate your
+                    repayment amount.
+                </p>
+
+                <form id="loanForm">
+
+                    <label for="loanAmount">Loan Amount</label>
+
+                    <input
+                        type="number"
+                        id="loanAmount"
+                        placeholder="Enter loan amount"
+                        min="0.01"
+                        step="any"
+                        inputmode="decimal"
+                        required
+                    >
+
+                    <label for="interestRate">
+                        Annual Interest Rate (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="interestRate"
+                        placeholder="Example: 12"
+                        min="0"
+                        max="100"
+                        step="any"
+                        inputmode="decimal"
+                        required
+                    >
+
+                    <label for="loanYears">
+                        Loan Period (Years)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="loanYears"
+                        placeholder="Example: 5"
+                        min="0.083333"
+                        max="50"
+                        step="any"
+                        inputmode="decimal"
+                        required
+                    >
+
+                    <button type="submit">
+                        Calculate Loan
+                    </button>
+
+                </form>
+
+                <div
+                    id="loanError"
+                    class="loan-error"
+                    role="alert"
+                    aria-live="assertive"
+                ></div>
+
+                <div
+                    id="result"
+                    class="loan-results"
+                    role="status"
+                    aria-live="polite"
+                >
+
+                    <h2>Estimated Loan Results</h2>
+
+                    <p>
+                        Monthly Payment:
+                        <strong id="monthlyPayment">-</strong>
+                    </p>
+
+                    <p>
+                        Total Repayment:
+                        <strong id="totalPayment">-</strong>
+                    </p>
+
+                    <p>
+                        Total Interest:
+                        <strong id="totalInterest">-</strong>
+                    </p>
+
+                    <p>
+                        Repayment Period:
+                        <strong id="repaymentPeriod">-</strong>
+                    </p>
+
+                </div>
+
+                <p class="loan-note">
+                    These figures are estimates based on a fixed annual
+                    interest rate and equal monthly repayments. Actual
+                    payments may differ because of lender fees, insurance,
+                    rounding and other loan conditions.
+                </p>
+
+            </div>
+
+            <article class="content-section">
+
+                <h2>How to Use the Loan Calculator</h2>
+
+                <p>
+                    Enter the amount you plan to borrow, the annual
+                    interest rate and the repayment period in years.
+                </p>
+
+                <p>
+                    Select Calculate Loan to see your estimated monthly
+                    payment, total repayment and total interest.
+                </p>
+
+                <h2>How Are Monthly Loan Payments Calculated?</h2>
+
+                <p>
+                    For a standard fixed-rate loan with equal monthly
+                    repayments, the monthly payment can be estimated
+                    using a mathematical formula.
+                </p>
+
+                <p>
+                    The calculation considers the original loan amount,
+                    monthly interest rate and number of monthly payments.
+                </p>
+
+                <p>
+                    If the interest rate is 0%, the loan amount is divided
+                    equally across the repayment months.
+                </p>
+
+                <h2>Important Information</h2>
+
+                <p>
+                    This calculator provides an estimate for educational
+                    purposes. It does not include additional charges,
+                    processing fees, insurance costs or other lender-specific
+                    conditions.
+                </p>
+
+                <p>
+                    Always check the repayment schedule and full loan
+                    conditions with your lender before making a borrowing
+                    decision.
+                </p>
+
+                <p>
+                    <a href="index.html#calculators">
+                        ← Back to All Calculators
+                    </a>
+                </p>
+
+            </article>
+
+        </div>
+    </section>
+
 </main>
 
-<footer>
-    <p>© 2026 SmartConvert. All rights reserved.</p>
-    <p>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="disclaimer.html">Disclaimer</a>
-    </p>
+<footer class="footer">
+    <div class="container">
+
+        <a href="index.html" class="logo">
+            Smart<span>Convert.</span>
+        </a>
+
+        <p>Simple tools. Smarter decisions.</p>
+
+        <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 SmartConvert. All rights reserved.
+        </p>
+
+    </div>
 </footer>
 
 <script>
-document.getElementById("calculateButton").addEventListener("click", function() {
-    const principal = Number(document.getElementById("loanAmount").value);
-    const annualRate = Number(document.getElementById("interestRate").value);
-    const years = Number(document.getElementById("loanYears").value);
+const loanForm = document.getElementById("loanForm");
 
-    const result = document.getElementById("result");
-    const info = document.getElementById("rateInfo");
+loanForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const principal = Number(
+        document.getElementById("loanAmount").value
+    );
+
+    const annualRate = Number(
+        document.getElementById("interestRate").value
+    );
+
+    const years = Number(
+        document.getElementById("loanYears").value
+    );
+
+    const error = document.getElementById("loanError");
+    const results = document.getElementById("result");
+
+    error.textContent = "";
+    results.style.display = "none";
 
     if (
-        !Number.isFinite(principal) || principal <= 0 ||
-        !Number.isFinite(annualRate) || annualRate < 0 ||
-        !Number.isFinite(years) || years <= 0
+        !Number.isFinite(principal) ||
+        principal <= 0 ||
+        !Number.isFinite(annualRate) ||
+        annualRate < 0 ||
+        annualRate > 100 ||
+        !Number.isFinite(years) ||
+        years <= 0 ||
+        years > 50
     ) {
-        result.textContent = "Please enter valid loan details.";
-        info.textContent = "";
+        error.textContent =
+            "Please enter a valid loan amount, interest rate and loan period.";
         return;
     }
 
-    const months = years * 12;
+    const months = Math.round(years * 12);
+
+    if (months < 1) {
+        error.textContent =
+            "The repayment period must be at least one month.";
+        return;
+    }
+
     const monthlyRate = annualRate / 100 / 12;
 
     let monthlyPayment;
@@ -92,13 +420,36 @@ document.getElementById("calculateButton").addEventListener("click", function() 
     const totalPayment = monthlyPayment * months;
     const totalInterest = totalPayment - principal;
 
-    result.innerHTML = `
-        <p>Monthly Payment: ${monthlyPayment.toLocaleString(undefined, {maximumFractionDigits: 2})}</p>
-        <p>Total Repayment: ${totalPayment.toLocaleString(undefined, {maximumFractionDigits: 2})}</p>
-        <p>Total Interest: ${totalInterest.toLocaleString(undefined, {maximumFractionDigits: 2})}</p>
-    `;
+    if (
+        !Number.isFinite(monthlyPayment) ||
+        !Number.isFinite(totalPayment) ||
+        !Number.isFinite(totalInterest)
+    ) {
+        error.textContent =
+            "Unable to calculate this loan. Please check your figures.";
+        return;
+    }
 
-    info.textContent = "Estimated figures only. Your lender may use different terms or fees.";
+    const formatAmount = function(value) {
+        return value.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    };
+
+    document.getElementById("monthlyPayment").textContent =
+        formatAmount(monthlyPayment);
+
+    document.getElementById("totalPayment").textContent =
+        formatAmount(totalPayment);
+
+    document.getElementById("totalInterest").textContent =
+        formatAmount(totalInterest);
+
+    document.getElementById("repaymentPeriod").textContent =
+        months + (months === 1 ? " month" : " months");
+
+    results.style.display = "block";
 });
 </script>
 
