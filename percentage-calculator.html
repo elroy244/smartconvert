@@ -3,121 +3,377 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Calculate percentages quickly and easily with SmartConvert's free percentage calculator.">
-    <title>Percentage Calculator | SmartConvert</title>
-    <link rel="stylesheet" href="style.css">
+<meta name="description" content="Calculate percentages, percentage increases and decreases quickly with SmartConvert's free online percentage calculator.">
+<meta name="keywords" content="percentage calculator, percentage increase calculator, percentage decrease calculator, calculate percentage">
+<meta name="author" content="SmartConvert">
+<meta name="robots" content="index, follow">
+<title>Percentage Calculator | SmartConvert</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .percentage-calculator {
+        max-width: 650px;
+        margin: 0 auto 35px;
+        padding: 28px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+    }
+    .percentage-calculator h2 {
+        color: #142d5c;
+        margin-top: 0;
+    }
+    .percentage-calculator label {
+        display: block;
+        margin: 18px 0 8px;
+        font-weight: 600;
+        color: #142d5c;
+    }
+    .percentage-calculator input {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 16px;
+        color: #334155;
+        background: #ffffff;
+    }
+    .percentage-calculator input:focus {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+        border-color: #2563eb;
+    }
+    .percentage-calculator button {
+        width: 100%;
+        margin-top: 22px;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .percentage-calculator button:hover {
+        background: #1d4ed8;
+    }
+    .percentage-result {
+        margin-top: 18px;
+        padding: 15px;
+        border-radius: 8px;
+        background: #eff6ff;
+        color: #142d5c;
+        font-weight: 600;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+    .percentage-result:empty {
+        display: none;
+    }
+    .percentage-error {
+        color: #b91c1c;
+        background: #fef2f2;
+    }
+    .percentage-note {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    @media (max-width: 600px) {
+        .percentage-calculator {
+            padding: 20px;
+        }
+    }
+</style>
 </head>
 <body>
-
-<header>
-    <div class="logo">SmartConvert</div>
+<header class="header">
+    <div class="container nav-container">
+    <a href="index.html" class="logo">
+        Smart<span>Convert.</span>
+    </a>
     <nav>
         <a href="index.html">Home</a>
-        <a href="index.html#tools">Tools</a>
+        <a href="index.html#currency">Currency</a>
+        <a href="index.html#calculators">Calculators</a>
+        <a href="index.html#guides">Guides</a>
     </nav>
+</div>
 </header>
-
+<main>
 <section class="hero">
-    <h1>Percentage Calculator</h1>
-    <p>Calculate percentages, increases and decreases in seconds.</p>
+    <div class="container">
+        <span class="badge">FREE MATHEMATICAL CALCULATOR</span>
+        <h1>Percentage <span>Calculator</span></h1>
+        <p>
+            Calculate percentages, increases and decreases
+            quickly and easily.
+        </p>
+    </div>
 </section>
-
-<main class="container">
-    <div class="converter">
-        <h2>What is X% of Y?</h2>
-
-        <label for="percentage">Percentage (%)</label>
-        <input type="number" id="percentage" placeholder="Enter percentage" step="any">
-
-        <label for="number">Number</label>
-        <input type="number" id="number" placeholder="Enter number" step="any">
-
-        <button id="calculateButton">Calculate</button>
-
-        <div id="result" aria-live="polite"></div>
+<section class="tools-section">
+    <div class="container">
+        <div class="percentage-calculator">
+            <h2>What Is X% of Y?</h2>
+            <p>
+                Find a percentage of any number using the calculator below.
+            </p>
+            <form id="percentageForm">
+                <label for="percentage">Percentage (%)</label>
+                <input
+                    type="number"
+                    id="percentage"
+                    placeholder="Enter percentage"
+                    step="any"
+                    inputmode="decimal"
+                    required
+                >
+                <label for="number">Number</label>
+                <input
+                    type="number"
+                    id="number"
+                    placeholder="Enter number"
+                    step="any"
+                    inputmode="decimal"
+                    required
+                >
+                <button type="submit">Calculate Percentage</button>
+            </form>
+            <div
+                id="result"
+                class="percentage-result"
+                role="status"
+                aria-live="polite"
+            ></div>
+        </div>
+        <div class="percentage-calculator">
+            <h2>Percentage Increase or Decrease</h2>
+            <p>
+                Compare two values to find the percentage change.
+            </p>
+            <form id="changeForm">
+                <label for="oldValue">Original Value</label>
+                <input
+                    type="number"
+                    id="oldValue"
+                    placeholder="Enter original value"
+                    step="any"
+                    inputmode="decimal"
+                    required
+                >
+                <label for="newValue">New Value</label>
+                <input
+                    type="number"
+                    id="newValue"
+                    placeholder="Enter new value"
+                    step="any"
+                    inputmode="decimal"
+                    required
+                >
+                <button type="submit">Calculate Change</button>
+            </form>
+            <div
+                id="changeResult"
+                class="percentage-result"
+                role="status"
+                aria-live="polite"
+            ></div>
+        </div>
+        <article class="content-section">
+            <h2>How to Calculate a Percentage</h2>
+            <p>
+                A percentage represents a number as a fraction of 100.
+                It is commonly used in shopping discounts, financial
+                calculations, statistics and everyday situations.
+            </p>
+            <h2>How to Find a Percentage of a Number</h2>
+            <p>
+                To calculate a percentage of a number, multiply the
+                number by the percentage and divide the result by 100.
+            </p>
+            <p><strong>Formula:</strong></p>
+            <p>
+                Percentage Amount = (Percentage ÷ 100) × Number
+            </p>
+            <p>
+                For example, 20% of 500 is calculated as:
+            </p>
+            <p><strong>(20 ÷ 100) × 500 = 100</strong></p>
+            <h2>How to Calculate Percentage Increase or Decrease</h2>
+            <p>
+                Percentage change measures how much a value has increased
+                or decreased compared with its original value.
+            </p>
+            <p><strong>Formula:</strong></p>
+            <p>
+                Percentage Change = ((New Value − Original Value)
+                ÷ |Original Value|) × 100
+            </p>
+            <p>
+                A positive result represents an increase, while a
+                negative result represents a decrease. The calculator
+                displays the direction and the absolute percentage.
+            </p>
+            <h2>Where Are Percentages Used?</h2>
+            <ul>
+                <li>Calculating shopping discounts.</li>
+                <li>Working out salary increases.</li>
+                <li>Comparing price changes.</li>
+                <li>Calculating interest rates.</li>
+                <li>Understanding statistics and reports.</li>
+            </ul>
+            <h2>Frequently Asked Questions</h2>
+            <h3>What is 10% of 1,000?</h3>
+            <p>
+                10% of 1,000 is 100.
+            </p>
+            <h3>Can I calculate a percentage decrease?</h3>
+            <p>
+                Yes. Enter the original value and the new, lower value
+                into the percentage change calculator. It will display
+                the percentage decrease.
+            </p>
+            <h3>Can I enter decimal numbers?</h3>
+            <p>
+                Yes. Both calculators support decimal and negative
+                values where mathematically appropriate.
+            </p>
+            <p class="percentage-note">
+                Note: The original value in a percentage change
+                calculation cannot be zero because division by zero
+                is mathematically undefined.
+            </p>
+            <p>
+                <a href="index.html#calculators">
+                    ← Back to All Calculators
+                </a>
+            </p>
+        </article>
     </div>
-
-    <div class="converter">
-        <h2>Percentage Increase or Decrease</h2>
-
-        <label for="oldValue">Original Value</label>
-        <input type="number" id="oldValue" placeholder="Enter original value" step="any">
-
-        <label for="newValue">New Value</label>
-        <input type="number" id="newValue" placeholder="Enter new value" step="any">
-
-        <button id="changeButton">Calculate Change</button>
-
-        <div id="changeResult" aria-live="polite"></div>
-    </div>
-
-    <section class="content-section">
-        <h2>How to Calculate a Percentage</h2>
-        <p>A percentage represents a number as a fraction of 100.</p>
-        <p>For example, 20% of 500 is calculated by multiplying 500 by 20 and dividing by 100. The answer is 100.</p>
-        <p>You can also use this calculator to find the percentage increase or decrease between two values.</p>
-    </section>
+</section>
 </main>
-
-<footer>
-    <p>© 2026 SmartConvert. All rights reserved.</p>
-    <p>
-        <a href="about.html">About</a>
+<footer class="footer">
+<div class="container">
+    <a href="index.html" class="logo">
+        Smart<span>Convert.</span>
+    </a>
+    <p>Simple tools. Smarter decisions.</p>
+    <div class="footer-links">
+        <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
+        <a href="privacy.html">Privacy Policy</a>
         <a href="disclaimer.html">Disclaimer</a>
+    </div>
+    <p class="copyright">
+        © 2026 SmartConvert. All rights reserved.
     </p>
+</div>
 </footer>
-
 <script>
 function formatNumber(value) {
     return value.toLocaleString(undefined, {
         maximumFractionDigits: 4
     });
 }
-
-document.getElementById("calculateButton").addEventListener("click", function() {
-    const percentage = Number(document.getElementById("percentage").value);
-    const number = Number(document.getElementById("number").value);
-    const result = document.getElementById("result");
-
-    if (
-        document.getElementById("percentage").value === "" ||
-        document.getElementById("number").value === "" ||
-        !Number.isFinite(percentage) ||
-        !Number.isFinite(number)
-    ) {
-        result.textContent = "Please enter valid numbers.";
-        return;
+function displayResult(element, message, isError = false) {
+    element.textContent = message;
+    element.classList.toggle("percentage-error", isError);
+}
+document.getElementById("percentageForm").addEventListener(
+    "submit",
+    function(event) {
+        event.preventDefault();
+        const percentageInput = document.getElementById("percentage");
+        const numberInput = document.getElementById("number");
+        const result = document.getElementById("result");
+        const percentage = Number(percentageInput.value);
+        const number = Number(numberInput.value);
+        if (
+            percentageInput.value.trim() === "" ||
+            numberInput.value.trim() === "" ||
+            !Number.isFinite(percentage) ||
+            !Number.isFinite(number)
+        ) {
+            displayResult(
+                result,
+                "Please enter valid numbers.",
+                true
+            );
+            return;
+        }
+        const answer = (percentage / 100) * number;
+        if (!Number.isFinite(answer)) {
+            displayResult(
+                result,
+                "The result is too large to calculate.",
+                true
+            );
+            return;
+        }
+        displayResult(
+            result,
+            `${formatNumber(percentage)}% of ${formatNumber(number)} = ${formatNumber(answer)}`
+        );
     }
-
-    const answer = percentage / 100 * number;
-
-    result.textContent = `${percentage}% of ${formatNumber(number)} = ${formatNumber(answer)}`;
-});
-
-document.getElementById("changeButton").addEventListener("click", function() {
-    const oldValue = Number(document.getElementById("oldValue").value);
-    const newValue = Number(document.getElementById("newValue").value);
-    const result = document.getElementById("changeResult");
-
-    if (
-        document.getElementById("oldValue").value === "" ||
-        document.getElementById("newValue").value === "" ||
-        !Number.isFinite(oldValue) ||
-        !Number.isFinite(newValue) ||
-        oldValue === 0
-    ) {
-        result.textContent = "Enter valid values. The original value cannot be zero.";
-        return;
+);
+document.getElementById("changeForm").addEventListener(
+    "submit",
+    function(event) {
+        event.preventDefault();
+        const oldInput = document.getElementById("oldValue");
+        const newInput = document.getElementById("newValue");
+        const result = document.getElementById("changeResult");
+        const oldValue = Number(oldInput.value);
+        const newValue = Number(newInput.value);
+        if (
+            oldInput.value.trim() === "" ||
+            newInput.value.trim() === "" ||
+            !Number.isFinite(oldValue) ||
+            !Number.isFinite(newValue)
+        ) {
+            displayResult(
+                result,
+                "Please enter valid numbers.",
+                true
+            );
+            return;
+        }
+        if (oldValue === 0) {
+            displayResult(
+                result,
+                "The original value cannot be zero.",
+                true
+            );
+            return;
+        }
+        const change =
+            ((newValue - oldValue) / Math.abs(oldValue)) * 100;
+        if (!Number.isFinite(change)) {
+            displayResult(
+                result,
+                "The percentage change is too large to calculate.",
+                true
+            );
+            return;
+        }
+        let direction;
+        if (change > 0) {
+            direction = "increase";
+        } else if (change < 0) {
+            direction = "decrease";
+        } else {
+            direction = "no change";
+        }
+        const message =
+            direction === "no change"
+                ? "There is no percentage change (0%)."
+                : `${Math.abs(change).toFixed(2)}% ${direction}`;
+        displayResult(result, message);
     }
-
-    const change = ((newValue - oldValue) / Math.abs(oldValue)) * 100;
-    const direction = change > 0 ? "increase" : change < 0 ? "decrease" : "no change";
-
-    result.textContent = `${Math.abs(change).toFixed(2)}% ${direction}`;
-});
+);
 </script>
-
 </body>
 </html>
