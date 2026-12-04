@@ -1,86 +1,191 @@
-const amountInput = document.getElementById("amount");
-const fromCurrency = document.getElementById("fromCurrency");
-const toCurrency = document.getElementById("toCurrency");
-const convertButton = document.getElementById("convertButton");
-const result = document.getElementById("result");
-const rateInfo = document.getElementById("rateInfo");
+"use strict";
 
-if (
-    amountInput &&
-    fromCurrency &&
-    toCurrency &&
-    convertButton &&
-    result &&
-    rateInfo
-) {
+/* =========================================
+   SMARTCONVERT - CURRENCY CONVERTER
+========================================= */
+
+function initializeCurrencyConverter() {
+
+    const amountInput = document.getElementById("amount");
+    const fromCurrency = document.getElementById("fromCurrency");
+    const toCurrency = document.getElementById("toCurrency");
+    const convertButton = document.getElementById("convertButton");
+    const result = document.getElementById("result");
+    const rateInfo = document.getElementById("rateInfo");
+
+    // Check that all required HTML elements exist.
+    if (
+        !amountInput ||
+        !fromCurrency ||
+        !toCurrency ||
+        !convertButton ||
+        !result ||
+        !rateInfo
+    ) {
+        console.error("SmartConvert: Currency converter elements are missing.");
+        return;
+    }
+
+    // Format numbers for display.
+    function formatNumber(number) {
+        return number.toLocaleString(undefined, {
+            maximumFractionDigits: 2
+        });
+    }
+
+    // Display error messages.
+    function showError(message) {
+        result.textContent = message;
+        rateInfo.textContent = "";
+    }
+
+    // Main conversion function.
     async function convertCurrency() {
-        const amount = Number(amountInput.value);
+
+        const amountText = amountInput.value.trim();
+        const amount = Number(amountText);
         const from = fromCurrency.value;
         const to = toCurrency.value;
 
-        if (!amountInput.value || !Number.isFinite(amount) || amount <= 0) {
-            result.textContent = "Please enter a valid amount.";
-            rateInfo.textContent = "";
+        // Validate amount.
+        if (
+            amountText === "" ||
+            !Number.isFinite(amount) ||
+            amount <= 0
+        ) {
+            showError("Please enter a valid amount.");
             return;
         }
 
+        // Validate currency selections.
         if (!from || !to) {
-            result.textContent = "Please select both currencies.";
-            rateInfo.textContent = "";
+            showError("Please select both currencies.");
             return;
         }
 
+        // Same currency calculation.
         if (from === to) {
+
             result.textContent =
-                `${amount.toLocaleString()} ${from} = ${amount.toLocaleString()} ${to}`;
+                `${formatNumber(amount)} ${from} = ${formatNumber(amount)} ${to}`;
 
             rateInfo.textContent = "Both currencies are the same.";
+
             return;
         }
 
+        // Show loading status.
         result.textContent = "Converting...";
         rateInfo.textContent = "";
 
+        convertButton.disabled = true;
+        convertButton.textContent = "Please wait...";
+
+        const controller = new AbortController();
+
+        const timeout = setTimeout(function () {
+            controller.abort();
+        }, 15000);
+
         try {
-            const response = await fetch(
-                `https://open.er-api.com/v6/latest/${encodeURIComponent(from)}`
-            );
+
+            const apiURL =
+                `https://open.er-api.com/v6/latest/${encodeURIComponent(from)}`;
+
+            const response = await fetch(apiURL, {
+                method: "GET",
+                headers: {
+                    "Accept": "application/json"
+                },
+                signal: controller.signal
+            });
 
             if (!response.ok) {
-                throw new Error("Unable to retrieve exchange rates.");
+                throw new Error(
+                    `Exchange service error (${response.status}).`
+                );
             }
 
             const data = await response.json();
 
+            // Verify API response.
             if (
                 data.result !== "success" ||
-                typeof data.rates?.[to] !== "number"
+                !data.rates ||
+                typeof data.rates[to] !== "number"
             ) {
-                throw new Error("Exchange rate unavailable.");
+                throw new Error(
+                    "Exchange rate unavailable for the selected currencies."
+                );
             }
 
+            // Calculate conversion.
             const rate = data.rates[to];
             const convertedAmount = amount * rate;
 
-            result.textContent =
-                `${amount.toLocaleString()} ${from} = ${convertedAmount.toLocaleString(
-                    undefined,
-                    { maximumFractionDigits: 2 }
-                )} ${to}`;
+            if (!Number.isFinite(convertedAmount)) {
+                throw new Error("Unable to calculate this conversion.");
+            }
 
+            // Display result.
+            result.textContent =
+                `${formatNumber(amount)} ${from} = ${formatNumber(convertedAmount)} ${to}`;
+
+            // Display exchange rate information.
             rateInfo.textContent =
-                `1 ${from} = ${rate} ${to} | Last updated: ${data.time_last_update_utc}`;
+                `1 ${from} = ${formatNumber(rate)} ${to}`;
+
+            if (data.time_last_update_utc) {
+                rateInfo.textContent +=
+                    ` | Last updated: ${data.time_last_update_utc}`;
+            }
 
         } catch (error) {
-            result.textContent =
-                "Conversion unavailable. Please try again.";
 
-            rateInfo.textContent = error.message;
+            console.error("SmartConvert conversion error:", error);
+
+            if (error.name === "AbortError") {
+                showError(
+                    "The request timed out. Please check your connection and try again."
+                );
+            } else {
+                showError(
+                    "Conversion unavailable. Please try again later."
+                );
+
+                rateInfo.textContent = error.message;
+            }
+
+        } finally {
+
+            clearTimeout(timeout);
+
+            convertButton.disabled = false;
+            convertButton.textContent = "Convert";
+
         }
     }
 
-    convertButton.addEventListener("click", convertCurrency);
+    // Connect the button to the conversion function.
+    convertButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        convertCurrency();
+    });
+
+    console.log("SmartConvert currency converter initialized.");
+
 }
-<script src="script.js"></script>
-</body>
-</html>
+
+// Initialize after the HTML document is ready.
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeCurrencyConverter
+    );
+
+} else {
+
+    initializeCurrencyConverter();
+
+}
