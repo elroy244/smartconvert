@@ -3,80 +3,338 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Estimate your future savings and interest earnings with SmartConvert's free savings calculator.">
-    <title>Savings Calculator | SmartConvert</title>
-    <link rel="stylesheet" href="style.css">
+<meta name="description" content="Estimate your future savings, monthly contributions and compound interest with SmartConvert's free online savings calculator.">
+<meta name="keywords" content="savings calculator, compound interest calculator, monthly savings calculator, future savings calculator">
+<meta name="author" content="SmartConvert">
+<meta name="robots" content="index, follow">
+<title>Savings Calculator | SmartConvert</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .savings-calculator {
+        max-width: 650px;
+        margin: 0 auto 35px;
+        padding: 28px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+    }
+    .savings-calculator h2 {
+        margin-top: 0;
+        color: #142d5c;
+    }
+    .savings-calculator label {
+        display: block;
+        margin: 18px 0 8px;
+        font-weight: 600;
+        color: #142d5c;
+    }
+    .savings-calculator input {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 16px;
+        color: #334155;
+        background: #ffffff;
+    }
+    .savings-calculator input:focus {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+        border-color: #2563eb;
+    }
+    .savings-calculator button {
+        width: 100%;
+        margin-top: 24px;
+        padding: 14px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .savings-calculator button:hover {
+        background: #1d4ed8;
+    }
+    .savings-results {
+        display: none;
+        margin-top: 24px;
+        padding: 20px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 10px;
+    }
+    .savings-results h2 {
+        margin-top: 0;
+        font-size: 21px;
+    }
+    .savings-results p {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        margin: 0;
+        border-bottom: 1px solid #dbeafe;
+        color: #334155;
+    }
+    .savings-results p:last-child {
+        border-bottom: none;
+    }
+    .savings-results strong {
+        text-align: right;
+        color: #142d5c;
+    }
+    .savings-error {
+        margin-top: 15px;
+        color: #b91c1c;
+        font-weight: 600;
+    }
+    .savings-note {
+        margin-top: 15px;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    @media (max-width: 600px) {
+        .savings-calculator {
+            padding: 20px;
+        }
+        .savings-results p {
+            flex-direction: column;
+            gap: 4px;
+        }
+        .savings-results strong {
+            text-align: left;
+        }
+    }
+</style>
 </head>
 <body>
-
-<header>
-    <div class="logo">SmartConvert</div>
+<header class="header">
+    <div class="container nav-container">
+    <a href="index.html" class="logo">
+        Smart<span>Convert.</span>
+    </a>
     <nav>
         <a href="index.html">Home</a>
-        <a href="index.html#tools">Tools</a>
+        <a href="index.html#currency">Currency</a>
+        <a href="index.html#calculators">Calculators</a>
+        <a href="index.html#guides">Guides</a>
     </nav>
+</div>
 </header>
-
+<main>
 <section class="hero">
-    <h1>Savings Calculator</h1>
-    <p>Discover how your savings can grow over time.</p>
-</section>
-
-<main class="container">
-    <div class="converter">
-
-        <label for="initial">Initial Savings</label>
-        <input type="number" id="initial" placeholder="e.g. 10000" min="0" step="any">
-
-        <label for="monthly">Monthly Contribution</label>
-        <input type="number" id="monthly" placeholder="e.g. 5000" min="0" step="any">
-
-        <label for="rate">Annual Interest Rate (%)</label>
-        <input type="number" id="rate" placeholder="e.g. 5" min="0" step="any">
-
-        <label for="years">Savings Period (Years)</label>
-        <input type="number" id="years" placeholder="e.g. 5" min="1" step="any">
-
-        <button id="calculateButton">Calculate Savings</button>
-
-        <div id="result" aria-live="polite"></div>
-        <div id="rateInfo"></div>
+    <div class="container">
+        <span class="badge">FREE FINANCIAL CALCULATOR</span>
+        <h1>Savings <span>Calculator</span></h1>
+        <p>
+            Discover how your savings could grow through regular
+            contributions and compound interest.
+        </p>
     </div>
-
-    <section class="content-section">
-        <h2>How the Savings Calculator Works</h2>
-        <p>Enter your starting savings, the amount you plan to deposit every month, the annual interest rate and your savings period.</p>
-        <p>The calculator estimates your future savings by considering your initial deposit, regular monthly contributions and compound interest.</p>
-        <p>This estimate assumes a fixed annual interest rate compounded monthly, with monthly contributions made at the end of each month. Actual returns may vary due to bank terms, fees, taxes and changing interest rates.</p>
-    </section>
+</section>
+<section class="tools-section">
+    <div class="container">
+        <div class="savings-calculator">
+            <h2>Calculate Your Future Savings</h2>
+            <p>
+                Enter your savings details to estimate how much
+                you could accumulate over time.
+            </p>
+            <form id="savingsForm">
+                <label for="initial">Initial Savings</label>
+                <input
+                    type="number"
+                    id="initial"
+                    placeholder="Example: 10000"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    required
+                >
+                <label for="monthly">Monthly Contribution</label>
+                <input
+                    type="number"
+                    id="monthly"
+                    placeholder="Example: 5000"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    required
+                >
+                <label for="rate">Annual Interest Rate (%)</label>
+                <input
+                    type="number"
+                    id="rate"
+                    placeholder="Example: 5"
+                    min="0"
+                    max="100"
+                    step="any"
+                    inputmode="decimal"
+                    required
+                >
+                <label for="years">Savings Period (Years)</label>
+                <input
+                    type="number"
+                    id="years"
+                    placeholder="Example: 5"
+                    min="0.083333"
+                    max="100"
+                    step="any"
+                    inputmode="decimal"
+                    required
+                >
+                <button type="submit">
+                    Calculate Savings
+                </button>
+            </form>
+            <div
+                id="savingsError"
+                class="savings-error"
+                role="alert"
+                aria-live="assertive"
+            ></div>
+            <div
+                id="result"
+                class="savings-results"
+                role="status"
+                aria-live="polite"
+            >
+                <h2>Your Estimated Results</h2>
+                <p>
+                    Estimated Future Savings:
+                    <strong id="futureValue">-</strong>
+                </p>
+                <p>
+                    Total Contributions:
+                    <strong id="totalDeposited">-</strong>
+                </p>
+                <p>
+                    Estimated Interest Earned:
+                    <strong id="interestEarned">-</strong>
+                </p>
+                <p>
+                    Savings Period:
+                    <strong id="savingsPeriod">-</strong>
+                </p>
+            </div>
+            <p class="savings-note">
+                This calculator assumes a fixed annual interest rate
+                compounded monthly, with monthly contributions made
+                at the end of each month. Actual savings returns may
+                differ due to bank terms, fees, taxes and changing
+                interest rates.
+            </p>
+        </div>
+        <article class="content-section">
+            <h2>How the Savings Calculator Works</h2>
+            <p>
+                Enter your starting savings, the amount you plan to
+                deposit every month, the annual interest rate and
+                your savings period.
+            </p>
+            <p>
+                The calculator estimates your future savings by
+                considering your initial deposit, regular monthly
+                contributions and compound interest.
+            </p>
+            <h2>What Is Compound Interest?</h2>
+            <p>
+                Compound interest is interest calculated on both
+                your original savings and the interest accumulated
+                over previous periods.
+            </p>
+            <p>
+                Over time, this can help savings grow faster than
+                they would with no interest, depending on the rate
+                and frequency of compounding.
+            </p>
+            <h2>Why Regular Contributions Matter</h2>
+            <p>
+                Adding money regularly can help you build savings
+                gradually. Even relatively small monthly contributions
+                can accumulate over several years.
+            </p>
+            <p>
+                The amount you save, the interest rate and the time
+                your money remains invested all affect the final result.
+            </p>
+            <h2>Frequently Asked Questions</h2>
+            <h3>Does this calculator include compound interest?</h3>
+            <p>
+                Yes. It estimates interest compounded monthly on
+                your initial savings and monthly contributions.
+            </p>
+            <h3>When are monthly contributions added?</h3>
+            <p>
+                This calculator assumes contributions are added
+                at the end of each month.
+            </p>
+            <h3>Can I calculate savings without interest?</h3>
+            <p>
+                Yes. Enter 0 as the annual interest rate to
+                calculate your total contributions without
+                interest growth.
+            </p>
+            <h3>Are the results guaranteed?</h3>
+            <p>
+                No. The results are estimates based on the
+                interest rate you enter. Actual returns may
+                change depending on the savings account or
+                financial product.
+            </p>
+            <p>
+                <a href="index.html#calculators">
+                    ← Back to All Calculators
+                </a>
+            </p>
+        </article>
+    </div>
+</section>
 </main>
-
-<footer>
-    <p>© 2026 SmartConvert. All rights reserved.</p>
-    <p>
-        <a href="about.html">About</a>
+<footer class="footer">
+<div class="container">
+    <a href="index.html" class="logo">
+        Smart<span>Convert.</span>
+    </a>
+    <p>Simple tools. Smarter decisions.</p>
+    <div class="footer-links">
+        <a href="about.html">About Us</a>
         <a href="contact.html">Contact</a>
-        <a href="privacy.html">Privacy</a>
+        <a href="privacy.html">Privacy Policy</a>
         <a href="disclaimer.html">Disclaimer</a>
+    </div>
+    <p class="copyright">
+        © 2026 SmartConvert. All rights reserved.
     </p>
+</div>
 </footer>
-
 <script>
-document.getElementById("calculateButton").addEventListener("click", function() {
-
-    const initial = Number(document.getElementById("initial").value);
-    const monthly = Number(document.getElementById("monthly").value);
-    const annualRate = Number(document.getElementById("rate").value);
-    const years = Number(document.getElementById("years").value);
-
-    const result = document.getElementById("result");
-    const info = document.getElementById("rateInfo");
-
+const savingsForm = document.getElementById("savingsForm");
+savingsForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    const initialInput = document.getElementById("initial");
+    const monthlyInput = document.getElementById("monthly");
+    const rateInput = document.getElementById("rate");
+    const yearsInput = document.getElementById("years");
+    const initial = Number(initialInput.value);
+    const monthly = Number(monthlyInput.value);
+    const annualRate = Number(rateInput.value);
+    const years = Number(yearsInput.value);
+    const error = document.getElementById("savingsError");
+    const results = document.getElementById("result");
+    error.textContent = "";
+    results.style.display = "none";
     if (
-        document.getElementById("initial").value === "" ||
-        document.getElementById("monthly").value === "" ||
-        document.getElementById("rate").value === "" ||
-        document.getElementById("years").value === "" ||
+        initialInput.value.trim() === "" ||
+        monthlyInput.value.trim() === "" ||
+        rateInput.value.trim() === "" ||
+        yearsInput.value.trim() === "" ||
         !Number.isFinite(initial) ||
         !Number.isFinite(monthly) ||
         !Number.isFinite(annualRate) ||
@@ -84,47 +342,60 @@ document.getElementById("calculateButton").addEventListener("click", function() 
         initial < 0 ||
         monthly < 0 ||
         annualRate < 0 ||
-        years <= 0
+        annualRate > 100 ||
+        years <= 0 ||
+        years > 100
     ) {
-        result.textContent = "Please enter valid savings details.";
-        info.textContent = "";
+        error.textContent =
+            "Please enter valid savings details. Interest must be between 0 and 100%, and the savings period cannot exceed 100 years.";
         return;
     }
-
     const months = Math.round(years * 12);
+    if (months < 1) {
+        error.textContent =
+            "The savings period must be at least one month.";
+        return;
+    }
     const monthlyRate = annualRate / 100 / 12;
-
     let futureInitial;
     let futureMonthly;
-
     if (monthlyRate === 0) {
         futureInitial = initial;
         futureMonthly = monthly * months;
     } else {
-        futureInitial = initial * Math.pow(1 + monthlyRate, months);
-
-        futureMonthly = monthly *
-            ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+        const growthFactor = Math.pow(1 + monthlyRate, months);
+        futureInitial = initial * growthFactor;
+        futureMonthly =
+            monthly * ((growthFactor - 1) / monthlyRate);
     }
-
     const futureValue = futureInitial + futureMonthly;
     const totalDeposited = initial + monthly * months;
     const interestEarned = futureValue - totalDeposited;
-
-    const format = value => value.toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
-
-    result.innerHTML = `
-        <p>Estimated Savings: ${format(futureValue)}</p>
-        <p>Total Contributions: ${format(totalDeposited)}</p>
-        <p>Estimated Interest Earned: ${format(interestEarned)}</p>
-    `;
-
-    info.textContent = "Estimated results only. Actual savings returns may differ.";
+    if (
+        !Number.isFinite(futureValue) ||
+        !Number.isFinite(totalDeposited) ||
+        !Number.isFinite(interestEarned)
+    ) {
+        error.textContent =
+            "Unable to calculate these savings. Please check your figures.";
+        return;
+    }
+    const formatAmount = function(value) {
+        return value.toLocaleString(undefined, {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    };
+    document.getElementById("futureValue").textContent =
+        formatAmount(futureValue);
+    document.getElementById("totalDeposited").textContent =
+        formatAmount(totalDeposited);
+    document.getElementById("interestEarned").textContent =
+        formatAmount(interestEarned);
+    document.getElementById("savingsPeriod").textContent =
+        months + (months === 1 ? " month" : " months");
+    results.style.display = "block";
 });
 </script>
-
 </body>
 </html>
