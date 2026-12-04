@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smartconvert-web.julianelroy56.workers.dev/sitemap.xml
