@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Estimate your future savings and interest earnings with SmartConvert's free savings calculator.">
+    <title>Savings Calculator | SmartConvert</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">SmartConvert</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#tools">Tools</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Savings Calculator</h1>
+    <p>Discover how your savings can grow over time.</p>
+</section>
+
+<main class="container">
+    <div class="converter">
+
+        <label for="initial">Initial Savings</label>
+        <input type="number" id="initial" placeholder="e.g. 10000" min="0" step="any">
+
+        <label for="monthly">Monthly Contribution</label>
+        <input type="number" id="monthly" placeholder="e.g. 5000" min="0" step="any">
+
+        <label for="rate">Annual Interest Rate (%)</label>
+        <input type="number" id="rate" placeholder="e.g. 5" min="0" step="any">
+
+        <label for="years">Savings Period (Years)</label>
+        <input type="number" id="years" placeholder="e.g. 5" min="1" step="any">
+
+        <button id="calculateButton">Calculate Savings</button>
+
+        <div id="result" aria-live="polite"></div>
+        <div id="rateInfo"></div>
+    </div>
+
+    <section class="content-section">
+        <h2>How the Savings Calculator Works</h2>
+        <p>Enter your starting savings, the amount you plan to deposit every month, the annual interest rate and your savings period.</p>
+        <p>The calculator estimates your future savings by considering your initial deposit, regular monthly contributions and compound interest.</p>
+        <p>This estimate assumes a fixed annual interest rate compounded monthly, with monthly contributions made at the end of each month. Actual returns may vary due to bank terms, fees, taxes and changing interest rates.</p>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 SmartConvert. All rights reserved.</p>
+    <p>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+    </p>
+</footer>
+
+<script>
+document.getElementById("calculateButton").addEventListener("click", function() {
+
+    const initial = Number(document.getElementById("initial").value);
+    const monthly = Number(document.getElementById("monthly").value);
+    const annualRate = Number(document.getElementById("rate").value);
+    const years = Number(document.getElementById("years").value);
+
+    const result = document.getElementById("result");
+    const info = document.getElementById("rateInfo");
+
+    if (
+        document.getElementById("initial").value === "" ||
+        document.getElementById("monthly").value === "" ||
+        document.getElementById("rate").value === "" ||
+        document.getElementById("years").value === "" ||
+        !Number.isFinite(initial) ||
+        !Number.isFinite(monthly) ||
+        !Number.isFinite(annualRate) ||
+        !Number.isFinite(years) ||
+        initial < 0 ||
+        monthly < 0 ||
+        annualRate < 0 ||
+        years <= 0
+    ) {
+        result.textContent = "Please enter valid savings details.";
+        info.textContent = "";
+        return;
+    }
+
+    const months = Math.round(years * 12);
+    const monthlyRate = annualRate / 100 / 12;
+
+    let futureInitial;
+    let futureMonthly;
+
+    if (monthlyRate === 0) {
+        futureInitial = initial;
+        futureMonthly = monthly * months;
+    } else {
+        futureInitial = initial * Math.pow(1 + monthlyRate, months);
+
+        futureMonthly = monthly *
+            ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
+    }
+
+    const futureValue = futureInitial + futureMonthly;
+    const totalDeposited = initial + monthly * months;
+    const interestEarned = futureValue - totalDeposited;
+
+    const format = value => value.toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    result.innerHTML = `
+        <p>Estimated Savings: ${format(futureValue)}</p>
+        <p>Total Contributions: ${format(totalDeposited)}</p>
+        <p>Estimated Interest Earned: ${format(interestEarned)}</p>
+    `;
+
+    info.textContent = "Estimated results only. Actual savings returns may differ.";
+});
+</script>
+
+</body>
+</html>
