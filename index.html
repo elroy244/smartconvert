@@ -3,34 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Use SmartConvert's free online currency converter, loan calculator, savings calculator, percentage calculator and age calculator.">
-<meta name="keywords" content="currency converter, USD to LKR, online calculators, loan calculator, savings calculator, percentage calculator">
-<meta name="author" content="SmartConvert">
-<meta name="google-site-verification" content="46RVs38XjpzIjtsdrNQDWMn2MAekcgyw5KEr9J_eFsA" />
-<title>Free Currency Converter & Online Calculators | SmartConvert</title>
-<link rel="stylesheet" href="style.css">
+    <meta name="description" content="Use SmartConvert's free online currency converter, loan calculator, savings calculator, percentage calculator, age calculator and financial guides.">
+    <meta name="keywords" content="currency converter, USD to LKR, online calculators, loan calculator, savings calculator, percentage calculator, financial guides">
+    <meta name="author" content="SmartConvert">
+    <meta name="google-site-verification" content="46RVs38XjpzIjtsdrNQDWMn2MAekcgyw5KEr9J_eFsA">
+    <meta name="robots" content="index, follow">
+    <title>Free Currency Converter & Online Calculators | SmartConvert</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="header">
-<div class="container nav-container">
-    <a href="index.html" class="logo">
-        Smart<span>Convert.</span>
-    </a>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#currency">Currency</a>
-        <a href="#calculators">Calculators</a>
-        <a href="#guides">Guides</a>
-    </nav>
-</div>
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            Smart<span>Convert.</span>
+        </a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#currency">Currency</a>
+            <a href="#calculators">Calculators</a>
+            <a href="#guides">Guides</a>
+            <a href="#questions">FAQs</a>
+        </nav>
+    </div>
 </header>
 <main>
-<!-- HERO SECTION -->
 <section class="hero" id="home">
     <div class="container">
-        <span class="badge">
-            YOUR EVERYDAY DIGITAL TOOLKIT
-        </span>
+        <span class="badge">YOUR EVERYDAY DIGITAL TOOLKIT</span>
         <h1>
             Smart tools for<br>
             <span>smarter decisions.</span>
@@ -44,7 +43,6 @@
         </a>
     </div>
 </section>
-<!-- CURRENCY CONVERTER -->
 <section class="tools-section" id="currency">
     <div class="container">
         <div class="section-heading">
@@ -55,110 +53,70 @@
                 online exchange-rate information.
             </p>
         </div>
-        <div class="converter-card">
-            <div class="converter-header">
-                <h3>Currency Exchange</h3>
-                <span class="live-badge">
-                    ● Online rates
-                </span>
-            </div>
-            <label for="amount">
-                Amount
-            </label>
-            <input
-                type="number"
-                id="amount"
-                value="1"
-                min="0"
-                step="any"
-                inputmode="decimal"
-            >
-            <div class="currency-row">
-                <div>
-                    <label for="fromCurrency">
-                        From
-                    </label>
-                    <select id="fromCurrency">
-                        <option value="USD">
-                            USD - US Dollar
-                        </option>
-                        <option value="LKR">
-                            LKR - Sri Lankan Rupee
-                        </option>
-                        <option value="GBP">
-                            GBP - British Pound
-                        </option>
-                        <option value="EUR">
-                            EUR - Euro
-                        </option>
-                        <option value="AUD">
-                            AUD - Australian Dollar
-                        </option>
-                        <option value="CAD">
-                            CAD - Canadian Dollar
-                        </option>
-                        <option value="INR">
-                            INR - Indian Rupee
-                        </option>
-                    </select>
-                </div>
-                <div>
-                    <label for="toCurrency">
-                        To
-                    </label>
-                    <select id="toCurrency">
-                        <option value="LKR">
-                            LKR - Sri Lankan Rupee
-                        </option>
-                        <option value="USD">
-                            USD - US Dollar
-                        </option>
-                        <option value="GBP">
-                            GBP - British Pound
-                        </option>
-                        <option value="EUR">
-                            EUR - Euro
-                        </option>
-                        <option value="AUD">
-                            AUD - Australian Dollar
-                        </option>
-                        <option value="CAD">
-                            CAD - Canadian Dollar
-                        </option>
-                        <option value="INR">
-                            INR - Indian Rupee
-                        </option>
-                    </select>
-                </div>
-            </div>
-            <button
-                id="convertButton"
-                class="primary-button"
-                type="button"
-            >
-                Convert Currency
-            </button>
-            <div
-                id="result"
-                class="result"
-                role="status"
-                aria-live="polite"
-            >
-                Your conversion will appear here.
-            </div>
-            <p
-                id="rateInfo"
-                class="rate-info"
-                aria-live="polite"
-            ></p>
+    <div class="converter-card">
+        <div class="converter-header">
+            <h3>Currency Exchange</h3>
+            <span class="live-badge">● Online rates</span>
         </div>
+        <label for="amount">Amount</label>
+        <input
+            type="number"
+            id="amount"
+            value="1"
+            min="0"
+            step="any"
+            inputmode="decimal"
+        >
+        <div class="currency-row">
+            <div>
+                <label for="fromCurrency">From</label>
+                <select id="fromCurrency">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="LKR">LKR - Sri Lankan Rupee</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                </select>
+            </div>
+            <div>
+                <label for="toCurrency">To</label>
+                <select id="toCurrency">
+                    <option value="LKR">LKR - Sri Lankan Rupee</option>
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                </select>
+            </div>
+        </div>
+        <button
+            id="convertButton"
+            class="primary-button"
+            type="button"
+        >
+            Convert Currency
+        </button>
+        <div
+            id="result"
+            class="result"
+            role="status"
+            aria-live="polite"
+        >
+            Your conversion will appear here.
+        </div>
+        <p
+            id="rateInfo"
+            class="rate-info"
+            aria-live="polite"
+        ></p>
     </div>
+</div>
 </section>
-<!-- CALCULATORS -->
-<section
-    class="tools-section alternate"
-    id="calculators"
->
+<section class="tools-section alternate" id="calculators">
     <div class="container">
         <div class="section-heading">
             <span>USEFUL CALCULATORS</span>
@@ -168,55 +126,46 @@
                 everyday calculations.
             </p>
         </div>
-        <div class="tools-grid">
-            <div class="tool-card">
-                <div class="tool-icon">💰</div>
-                <h3>Loan Calculator</h3>
-                <p>
-                    Estimate monthly loan repayments,
-                    total interest and borrowing costs.
-                </p>
-                <a href="loan-calculator.html">
-                    Explore tool →
-                </a>
-            </div>
-            <div class="tool-card">
-                <div class="tool-icon">📊</div>
-                <h3>Percentage Calculator</h3>
-                <p>
-                    Calculate percentages and
-                    percentage increases or decreases.
-                </p>
-                <a href="percentage-calculator.html">
-                    Explore tool →
-                </a>
-            </div>
-            <div class="tool-card">
-                <div class="tool-icon">💵</div>
-                <h3>Savings Calculator</h3>
-                <p>
-                    Estimate how your savings may grow
-                    through regular contributions and interest.
-                </p>
-                <a href="savings-calculator.html">
-                    Explore tool →
-                </a>
-            </div>
-            <div class="tool-card">
-                <div class="tool-icon">🎂</div>
-                <h3>Age Calculator</h3>
-                <p>
-                    Calculate your age in years,
-                    months and days.
-                </p>
-                <a href="age-calculator.html">
-                    Explore tool →
-                </a>
-            </div>
+    <div class="tools-grid">
+        <div class="tool-card">
+            <div class="tool-icon">💰</div>
+            <h3>Loan Calculator</h3>
+            <p>
+                Estimate monthly loan repayments,
+                total interest and borrowing costs.
+            </p>
+            <a href="loan-calculator.html">Explore tool →</a>
+        </div>
+        <div class="tool-card">
+            <div class="tool-icon">📊</div>
+            <h3>Percentage Calculator</h3>
+            <p>
+                Calculate percentages and
+                percentage increases or decreases.
+            </p>
+            <a href="percentage-calculator.html">Explore tool →</a>
+        </div>
+        <div class="tool-card">
+            <div class="tool-icon">💵</div>
+            <h3>Savings Calculator</h3>
+            <p>
+                Estimate how your savings may grow
+                through regular contributions and interest.
+            </p>
+            <a href="savings-calculator.html">Explore tool →</a>
+        </div>
+        <div class="tool-card">
+            <div class="tool-icon">🎂</div>
+            <h3>Age Calculator</h3>
+            <p>
+                Calculate your age in years,
+                months and days.
+            </p>
+            <a href="age-calculator.html">Explore tool →</a>
         </div>
     </div>
+</div>
 </section>
-<!-- FINANCIAL GUIDES -->
 <section class="guides-section" id="guides">
     <div class="container">
         <div class="section-heading">
@@ -227,89 +176,90 @@
                 financial decisions with simple explanations.
             </p>
         </div>
-        <div class="tools-grid">
-            <div class="guide-card">
-                <div class="tool-icon">🌍</div>
-                <h3>
-                    Understanding Currency Exchange Rates
-                </h3>
-                <p>
-                    Discover how exchange rates work,
-                    why currencies change in value and
-                    what to consider when converting money.
-                </p>
-                <a href="currency-exchange-guide.html">
-                    Read Guide →
-                </a>
-            </div>
-            <div class="guide-card">
-                <div class="tool-icon">💳</div>
-                <h3>
-                    Understanding Loan Interest
-                </h3>
-                <p>
-                    Learn how interest rates affect monthly
-                    loan repayments, total interest and
-                    borrowing costs.
-                </p>
-                <a href="loan-interest-guide.html">
-                    Read Guide →
-                </a>
-            </div>
-            <div class="guide-card">
-                <div class="tool-icon">📈</div>
-                <h3>
-                    Simple vs Compound Interest
-                </h3>
-                <p>
-                    Understand the difference between
-                    simple and compound interest
-                    with easy examples.
-                </p>
-                <a href="simple-compound-interest.html">
-                    Read Guide →
-                </a>
-            </div>
-            <div class="guide-card">
-                <div class="tool-icon">💰</div>
-                <h3>
-                    How to Build a Monthly Savings Plan
-                </h3>
-                <p>
-                    Explore practical ways to organise
-                    your income, manage expenses and
-                    develop a consistent savings habit.
-                </p>
-                <a href="monthly-savings-guide.html">
-                    Read Guide →
-                </a>
-            </div>
+    <div class="tools-grid">
+        <div class="guide-card">
+            <div class="tool-icon">🌍</div>
+            <h3>Understanding Currency Exchange Rates</h3>
+            <p>
+                Discover how exchange rates work,
+                why currencies change in value and
+                what to consider when converting money.
+            </p>
+            <a href="currency-exchange-guide.html">Read Guide →</a>
+        </div>
+        <div class="guide-card">
+            <div class="tool-icon">💳</div>
+            <h3>Understanding Loan Interest</h3>
+            <p>
+                Learn how interest rates affect monthly
+                loan repayments, total interest and
+                borrowing costs.
+            </p>
+            <a href="loan-interest-guide.html">Read Guide →</a>
+        </div>
+        <div class="guide-card">
+            <div class="tool-icon">📈</div>
+            <h3>Simple vs Compound Interest</h3>
+            <p>
+                Understand the difference between
+                simple and compound interest
+                with easy examples.
+            </p>
+            <a href="simple-compound-interest.html">Read Guide →</a>
+        </div>
+        <div class="guide-card">
+            <div class="tool-icon">💰</div>
+            <h3>How to Build a Monthly Savings Plan</h3>
+            <p>
+                Explore practical ways to organise
+                your income, manage expenses and
+                develop a consistent savings habit.
+            </p>
+            <a href="monthly-savings-guide.html">Read Guide →</a>
         </div>
     </div>
+</div>
+</section>
+<section class="tools-section alternate" id="questions">
+    <div class="container">
+        <div class="section-heading">
+            <span>QUICK ANSWERS</span>
+            <h2>Popular Financial Questions</h2>
+            <p>
+                Have questions about exchange rates, loan interest,
+                savings or percentages? Explore our explanations.
+            </p>
+        </div>
+    <div class="content-section">
+        <h3>Learn the basics with practical examples</h3>
+        <p>
+            Explore five useful topics covering currency
+            conversions, loan interest, monthly savings,
+            compound interest and percentage changes.
+        </p>
+        <p>
+            Each topic includes simple explanations,
+            examples and links to relevant SmartConvert tools.
+        </p>
+        <a href="financial-questions.html" class="primary-button">
+            Explore Financial Questions →
+        </a>
+    </div>
+</div>
 </section>
 </main>
-<!-- FOOTER -->
 <footer class="footer">
-<div class="container">
-    <a href="index.html" class="logo">
-        Smart<span>Convert.</span>
-    </a>
-    <p>
-        Simple tools. Smarter decisions.
-    </p>
+    <div class="container">
+        <a href="index.html" class="logo">
+            Smart<span>Convert.</span>
+        </a>
+    <p>Simple tools. Smarter decisions.</p>
     <div class="footer-links">
-        <a href="about.html">
-            About Us
-        </a>
-        <a href="contact.html">
-            Contact
-        </a>
-        <a href="privacy.html">
-            Privacy Policy
-        </a>
-        <a href="disclaimer.html">
-            Disclaimer
-        </a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="financial-questions.html">Financial FAQs</a>
     </div>
     <p class="copyright">
         © 2026 SmartConvert. All rights reserved.
